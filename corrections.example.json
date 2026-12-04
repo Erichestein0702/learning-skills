@@ -1,0 +1,14 @@
+{
+  "drop_sources": [],
+  "drop_items": [
+    {"source": "example.png", "field": "q_no", "value": "175"},
+    {"source": "example2.png", "field": "seq", "value": 2}
+  ],
+  "subject_fix": {
+    "example3.png": "线性代数"
+  },
+  "fix_bbox": {
+    "example4.png": [1200, 700, 1800, 1300]
+  },
+  "figure_override": {}
+}

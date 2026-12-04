@@ -1,0 +1,21 @@
+{
+  "root": ".",
+  "subjects": ["高数"],
+  "irrelevant": "不相干",
+  "raw_dir": "原始文件",
+  "database_dir": "数据库",
+  "pdf_dir": "PDF",
+  "figures_dir": "figures",
+  "batch_dir": "pipeline/transcribe_batches",
+  "result_glob": "result_*.json",
+  "classification_csv": "数据库/分类清单.csv",
+  "questions_per_page": 2,
+  "answer_space_cm": 6.2,
+  "title_pattern": "{subject}错题",
+  "source_size": [1600, 1000],
+  "latex": {
+    "engine": "xelatex",
+    "margin_cm": 2.2,
+    "figure_width": 0.55
+  }
+}

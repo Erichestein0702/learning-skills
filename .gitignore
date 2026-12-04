@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# personal / generated data (never publish)
+/原始文件/
+/figures/
+/PDF/
+/数据库/
+*.sqlite
+questions.csv
+
+# generated build directories and demo outputs
+/pipeline/build_*/
+/demo/数据库/
+/demo/PDF/
+/demo/figures/
+/demo/pipeline/build_*/
+
+# keep the expected demo artifact
+!/demo/expected/

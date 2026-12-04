@@ -1,0 +1,36 @@
+[
+ {
+  "source": "demo_q1.png",
+  "subject": "高数",
+  "seq": 1,
+  "q_no": "1",
+  "stem": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\sin x}{x}$。",
+  "options": [],
+  "figure": {
+   "mode": "none",
+   "tikz": "",
+   "bbox": null,
+   "caption": ""
+  },
+  "needs_review": false,
+  "confidence": "high",
+  "notes": "demo"
+ },
+ {
+  "source": "demo_q2.png",
+  "subject": "高数",
+  "seq": 2,
+  "q_no": "2",
+  "stem": "设矩阵 $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$，求 $|A|$。",
+  "options": [],
+  "figure": {
+   "mode": "none",
+   "tikz": "",
+   "bbox": null,
+   "caption": ""
+  },
+  "needs_review": false,
+  "confidence": "high",
+  "notes": "demo"
+ }
+]

@@ -26,7 +26,7 @@ PyMuPDF 可选，只用于渲染预览页。
 macOS / Linux：
 
 ```bash
-git clone https://github.com/<owner>/mistake-notebook.git
+git clone https://github.com/Erichestein0702/mistake-notebook.git
 mkdir -p ~/.claude/skills
 cp -r mistake-notebook ~/.claude/skills/mistake-notebook
 ```
@@ -34,7 +34,7 @@ cp -r mistake-notebook ~/.claude/skills/mistake-notebook
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/<owner>/mistake-notebook.git
+git clone https://github.com/Erichestein0702/mistake-notebook.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse mistake-notebook "$HOME\.claude\skills\mistake-notebook"
 ```

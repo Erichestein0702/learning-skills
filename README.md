@@ -28,7 +28,7 @@ PyMuPDF is optional, only for rendering preview pages.
 ## Install as a Claude Code skill
 
 ```bash
-git clone https://github.com/<owner>/mistake-notebook.git
+git clone https://github.com/Erichestein0702/mistake-notebook.git
 mkdir -p ~/.claude/skills
 cp -r mistake-notebook ~/.claude/skills/mistake-notebook
 ```
@@ -36,7 +36,7 @@ cp -r mistake-notebook ~/.claude/skills/mistake-notebook
 On Windows:
 
 ```powershell
-git clone https://github.com/<owner>/mistake-notebook.git
+git clone https://github.com/Erichestein0702/mistake-notebook.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse mistake-notebook "$HOME\.claude\skills\mistake-notebook"
 ```

@@ -26,17 +26,17 @@ PyMuPDF 可选，只用于渲染预览页。
 macOS / Linux：
 
 ```bash
-git clone https://github.com/Erichestein0702/claude-skills.git
+git clone https://github.com/Erichestein0702/learning-skills.git
 mkdir -p ~/.claude/skills
-cp -r claude-skills/skills/mistake-notebook ~/.claude/skills/mistake-notebook
+cp -r learning-skills/skills/mistake-notebook ~/.claude/skills/mistake-notebook
 ```
 
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/Erichestein0702/claude-skills.git
+git clone https://github.com/Erichestein0702/learning-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse claude-skills\skills\mistake-notebook "$HOME\.claude\skills\mistake-notebook"
+Copy-Item -Recurse learning-skills\skills\mistake-notebook "$HOME\.claude\skills\mistake-notebook"
 ```
 
 之后直接对 Claude 说「把这个文件夹里的错题整理成 PDF」即可。

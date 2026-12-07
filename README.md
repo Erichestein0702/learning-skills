@@ -1,4 +1,4 @@
-# Erich's Claude Code Skills
+# Learning Skills
 
 A small monorepo of Claude Code skills for study workflows: turn screenshots into mistake notebooks, and turn chapters into visual study-note PDFs.
 
@@ -18,9 +18,9 @@ A small monorepo of Claude Code skills for study workflows: turn screenshots int
 ### Option A — plugin marketplace (recommended)
 
 ```text
-/plugin marketplace add Erichestein0702/claude-skills
-/plugin install mistake-notebook@erich-skills
-/plugin install study-note@erich-skills
+/plugin marketplace add Erichestein0702/learning-skills
+/plugin install mistake-notebook@learning-skills
+/plugin install study-note@learning-skills
 ```
 
 ### Option B — copy / symlink
@@ -28,8 +28,8 @@ A small monorepo of Claude Code skills for study workflows: turn screenshots int
 macOS / Linux:
 
 ```bash
-git clone https://github.com/Erichestein0702/claude-skills.git
-cd claude-skills
+git clone https://github.com/Erichestein0702/learning-skills.git
+cd learning-skills
 ./install.sh              # copy
 ./install.sh --link       # symlink
 ```
@@ -37,8 +37,8 @@ cd claude-skills
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/Erichestein0702/claude-skills.git
-cd claude-skills
+git clone https://github.com/Erichestein0702/learning-skills.git
+cd learning-skills
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -53,7 +53,7 @@ cp -r skills/study-note ~/.claude/skills/study-note
 ## Structure
 
 ```text
-claude-skills/
+learning-skills/
 ├─ .claude-plugin/marketplace.json
 ├─ skills/
 │  ├─ mistake-notebook/   SKILL.md · scripts/ · references/ · demo/
@@ -85,7 +85,7 @@ Each skill is self-contained: `SKILL.md` is the main document, plus its own `ref
 
 ## A note on the old name
 
-This repository was previously named `mistake-notebook`. GitHub redirects the old URL and git remotes, but new links should use `claude-skills`.
+This repository was previously named `mistake-notebook`, then `claude-skills`. GitHub redirects the old URLs and git remotes, but new links should use `learning-skills`.
 
 ## License
 

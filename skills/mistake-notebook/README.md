@@ -28,17 +28,17 @@ PyMuPDF is optional, only for rendering preview pages.
 ## Install as a Claude Code skill
 
 ```bash
-git clone https://github.com/Erichestein0702/claude-skills.git
+git clone https://github.com/Erichestein0702/learning-skills.git
 mkdir -p ~/.claude/skills
-cp -r claude-skills/skills/mistake-notebook ~/.claude/skills/mistake-notebook
+cp -r learning-skills/skills/mistake-notebook ~/.claude/skills/mistake-notebook
 ```
 
 On Windows:
 
 ```powershell
-git clone https://github.com/Erichestein0702/claude-skills.git
+git clone https://github.com/Erichestein0702/learning-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse claude-skills\skills\mistake-notebook "$HOME\.claude\skills\mistake-notebook"
+Copy-Item -Recurse learning-skills\skills\mistake-notebook "$HOME\.claude\skills\mistake-notebook"
 ```
 
 Then ask Claude: “把错题本文件夹整理成三份 PDF” or “classify these screenshots and

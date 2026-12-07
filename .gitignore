@@ -3,20 +3,20 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# personal / generated data (never publish)
-/原始文件/
-/figures/
-/PDF/
-/数据库/
+# personal / generated data inside any skill project
+skills/*/原始文件/
+skills/*/figures/
+skills/*/PDF/
+skills/*/数据库/
+skills/*/pipeline/build_*/
+skills/mistake-notebook/demo/数据库/
+skills/mistake-notebook/demo/PDF/
+skills/mistake-notebook/demo/figures/
+skills/mistake-notebook/demo/pipeline/build_*/
+skills/study-note/examples/optics/preview/
 *.sqlite
 questions.csv
 
-# generated build directories and demo outputs
-/pipeline/build_*/
-/demo/数据库/
-/demo/PDF/
-/demo/figures/
-/demo/pipeline/build_*/
-
-# keep the expected demo artifact
-!/demo/expected/
+# keep expected demo artifacts and example PDFs
+!skills/mistake-notebook/demo/expected/
+!skills/study-note/examples/optics/*.pdf

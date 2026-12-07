@@ -1,0 +1,26 @@
+{
+  "name": "erich-skills",
+  "owner": {
+    "name": "Erichestein0702",
+    "url": "https://github.com/Erichestein0702"
+  },
+  "description": "Study-workflow skills: mistake notebooks from screenshots, and visual study-note PDFs from chapter outlines.",
+  "plugins": [
+    {
+      "name": "mistake-notebook",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "description": "Turn exam-question screenshots into classified, transcribed, printable PDF mistake notebooks.",
+      "skills": ["./skills/mistake-notebook"]
+    },
+    {
+      "name": "study-note",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "description": "Turn a chapter into a visual study-note PDF with cream paper, teal headers, TikZ diagrams, formula blocks, and pitfall boxes.",
+      "skills": ["./skills/study-note"]
+    }
+  ]
+}

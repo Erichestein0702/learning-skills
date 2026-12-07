@@ -1,0 +1,141 @@
+\clearpage
+\section*{四、光的偏振：横波的证据}
+\addcontentsline{toc}{section}{四、光的偏振：横波的证据}
+
+\topic{4.1 五种偏振态}{自然光 / 线偏振 / 部分偏振 / 圆 / 椭圆}
+
+光波是横波，电场矢量 $\vec E$ 垂直于传播方向。按 $\vec E$ 端点的轨迹分类：
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+偏振态 & 特征 & 通过偏振片旋转 \\
+\midrule
+自然光 & 各方向振动均匀 & 光强不变，$I_0/2$ \\
+线偏振光 & $\vec E$ 沿固定方向 & 两明两暗，可消光 \\
+部分偏振光 & 某方向占优 & 两明两暗，不能消光 \\
+圆偏振光 & $\vec E$ 端点画圆 & 光强不变 \\
+椭圆偏振光 & $\vec E$ 端点画椭圆 & 光强变化 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+偏振度：
+
+\formula{P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}}
+
+\notebox{核心}{只有\key{横波}才有偏振。偏振现象直接证明光是横波，不是纵波。}
+
+\topic{4.2 起偏、检偏与马吕斯定律}{偏振片}
+
+自然光通过第一个偏振片（起偏器）后，变成线偏振光，光强减半：
+
+\formula{I_1=\frac{I_0}{2}}
+
+线偏振光通过检偏器，透射光强：
+
+\formula{I_2=I_1\cos^2\alpha}
+
+$\alpha$ 是入射光振动方向与检偏器透振方向的夹角。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[->,thick] (-0.5,2)--(1.0,2);
+  \foreach \a in {0,30,60,90,120,150}
+    \draw[teal] (1.2,2) ++(\a:0.25)--++(\a+180:0.5);
+  \draw[thick,fill=white] (2.2,1.2) rectangle (2.45,2.8);
+  \draw[thick] (2.325,1.2)--(2.325,2.8);
+  \draw[->,thick,teal] (2.5,2)--(4.0,2);
+  \draw[thick,fill=white] (5.2,1.2) rectangle (5.45,2.8);
+  \draw[thick] (5.325,1.2)--(5.325,2.8);
+  \draw[->,thick,orange] (5.5,2)--(7.0,2);
+  \node[font=\small] at (1.2,0.8) {自然光};
+  \node[font=\small] at (2.33,0.8) {起偏器};
+  \node[font=\small] at (5.33,0.8) {检偏器};
+  \node[font=\small] at (7.3,2) {$I_2=I_1\cos^2\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{自然光通过一片偏振片后光强是 $I_0/2$，不是 $I_0$；两片偏振片透振方向垂直时，理论上消光。}
+
+\topic{4.3 反射与折射时的偏振}{布儒斯特角}
+
+自然光斜射到两种介质界面，反射光和折射光都成为部分偏振光。当入射角满足：
+
+\formula{\tan i_B=\frac{n_2}{n_1}}
+
+反射光成为\key{完全线偏振光}，振动方向垂直于入射面（s 偏振）；此时反射光与折射光互相垂直。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[tealLight] (0,0) rectangle (8,1.4);
+  \draw[thick] (0,1.4)--(8,1.4);
+  \draw[dashed] (3.6,0.2)--(3.6,3.0);
+  \draw[->,thick,orange] (1.8,2.9)--(3.6,1.4);
+  \draw[->,thick,orange] (3.6,1.4)--(5.4,2.9);
+  \draw[->,thick,teal] (3.6,1.4)--(5.4,0.3);
+  \draw (3.6,2.1) arc (90:120:0.7);
+  \node[font=\small] at (3.1,2.25) {$i_B$};
+  \node[font=\small] at (4.6,2.45) {$90^\circ$};
+  \node[font=\small,grey] at (1.0,0.7) {$n_1$};
+  \node[font=\small,grey] at (1.0,1.75) {$n_2$};
+  \node[font=\small] at (6.6,0.7) {反射光：s 偏振};
+\end{tikzpicture}
+\end{center}
+
+\notebox{应用}{偏光太阳镜、摄影消除水面/玻璃反光、布儒斯特窗。}
+
+\topic{4.4 双折射与波片}{o 光 / e 光 / 相位差}
+
+光进入各向异性晶体（如方解石）分成两束：
+
+\begin{itemize}
+  \item \key{o 光}：遵守折射定律，振动方向垂直于主平面；
+  \item \key{e 光}：不遵守折射定律，振动方向在主平面内。
+\end{itemize}
+
+沿光轴方向传播时，o、e 光速度相同，不发生双折射。
+
+\subtopic{波片}
+
+波片是光轴平行于表面的单轴晶体薄片，厚度 $d$，o、e 光通过后产生相位差：
+
+\formula{\Delta=(n_o-n_e)d,\qquad \delta=\frac{2\pi}{\lambda}(n_o-n_e)d}
+
+\begin{itemize}
+  \item 四分之一波片：$\delta=(2k+1)\pi/2$，最小厚度 $d=\lambda/[4|n_o-n_e|]$，可把线偏振变成圆/椭圆偏振；
+  \item 二分之一波片：$\delta=(2k+1)\pi$，最小厚度 $d=\lambda/[2|n_o-n_e|]$，可把线偏振方向旋转。
+\end{itemize}
+
+\notebox{注意}{波片只改变两个垂直分量的\key{相位差}，不改变它们的振幅；不要把它当成偏振片。}
+
+\topic{4.5 偏振光的干涉与应用}{相位差 → 光强}
+
+线偏振光进入波片后分解为 o、e 两束，出射后再经过检偏器，两分量在检偏器透振方向上的投影发生干涉：
+
+\formula{I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta}
+
+其中 $\delta$ 是 o、e 光的总相位差（含波片和检偏器引入的相位）。
+
+\subtopic{应用}
+
+\begin{itemize}
+  \item 偏光太阳镜：挡住水面/路面的 s 偏振眩光；
+  \item 3D 电影：左右眼用不同偏振（圆偏振/线偏振）；
+  \item LCD：偏振片 + 液晶旋转偏振方向 + 偏振片，控制像素亮暗；
+  \item 光弹性分析：应力使材料产生双折射，条纹反映应力分布。
+\end{itemize}
+
+\warnbox{易错}{“偏振片旋转 360° 出现两次消光”说明入射光是\bad{线偏振光}；如果光强不变，可能是自然光或圆偏振光，需要波片进一步区分。}
+
+\topic{4.6 偏振做题顺序}{先判光，再判器件}
+
+\begin{enumerate}
+  \item 判断入射光：自然光、线偏振、部分偏振、圆/椭圆；
+  \item 过偏振片：自然光减半，线偏振用马吕斯；
+  \item 反射/折射：看布儒斯特角，判断 s/p 偏振；
+  \item 双折射/波片：分解 o、e 光，算相位差；
+  \item 偏振干涉：投影到检偏器方向，算总相位差。
+\end{enumerate}
+
+\notebox{一句话}{偏振题不要一上来套公式，先问：\key{入射光是什么偏振态？经过的器件改变了相位还是振幅？}}

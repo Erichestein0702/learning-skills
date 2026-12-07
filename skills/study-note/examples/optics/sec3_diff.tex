@@ -1,0 +1,156 @@
+\clearpage
+\section*{三、光的衍射：波绕过障碍物}
+\addcontentsline{toc}{section}{三、光的衍射：波绕过障碍物}
+
+\topic{3.1 惠更斯—菲涅耳原理}{子波 / 相干叠加}
+
+波前上每一点都可看作新的子波源，空间某点的振动是所有子波在该点的相干叠加。衍射的本质仍是\key{干涉}，区别只是：
+
+\begin{itemize}
+  \item 干涉：有限个分立光束叠加；
+  \item 衍射：连续分布的子波源叠加。
+\end{itemize}
+
+\subtopic{两类衍射}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+类型 & 光源/屏到衍射屏 & 处理 \\
+\midrule
+菲涅耳衍射 & 有限距离（近场） & 半波带法，较复杂 \\
+夫琅禾费衍射 & 无限远（远场） & 平行光 + 透镜，公式标准 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\notebox{考试默认}{大学物理计算题绝大多数是\key{夫琅禾费衍射}：平行光入射，透镜把同方向衍射光会聚到焦平面。}
+
+\topic{3.2 单缝夫琅禾费衍射}{中央宽而亮}
+
+缝宽 $a$，衍射角 $\theta$，光程差 $a\sin\theta$：
+
+\formula{a\sin\theta=k\lambda\ \text{（暗）},\qquad a\sin\theta=(2k+1)\frac{\lambda}{2}\ \text{（明）}}
+
+中央明纹半角宽度 $\theta_1\approx\lambda/a$，线宽度：
+
+\formula{l_0=2f\tan\theta_1\approx\frac{2f\lambda}{a}}
+
+光强分布：
+
+\formula{I(\theta)=I_0\left(\frac{\sin\beta}{\beta}\right)^2,\qquad \beta=\frac{\pi a\sin\theta}{\lambda}}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick] (0,0)--(0,4);
+  \fill[white] (0,1.3) rectangle (0.18,2.7);
+  \draw[thick] (0,1.3)--(0,2.7);
+  \draw[thick] (4.6,0)--(4.6,4);
+  \draw[->,thick,orange] (1.2,3.2)--(0.1,2.0);
+  \draw[->,thick,orange] (0.1,2.0)--(4.55,3.2);
+  \draw[->,thick,teal] (0.1,2.0)--(4.55,2.0);
+  \draw[->,thick,teal] (0.1,2.0)--(4.55,0.8);
+  \node[font=\small] at (2.3,2.1) {$f$};
+  \node[font=\small] at (0.4,3.35) {$a$};
+  \node[font=\small] at (5.0,3.25) {暗};
+  \node[font=\small] at (5.0,2.0) {中央明纹};
+  \node[font=\small] at (5.0,0.75) {暗};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->,thick] (-4.2,0)--(4.2,0) node[right] {$\theta$};
+  \draw[->,thick] (0,-0.2)--(0,2.8) node[above] {$I/I_0$};
+  \draw[thick,teal] plot[smooth] coordinates {
+    (-4.0,0) (-3.6,0.16) (-3.2,0.06) (-2.9,0) (-2.6,0.08)
+    (-2.3,0.14) (-2.0,0.06) (-1.8,0) (-1.5,0.12) (-1.2,0.22)
+    (-0.9,0.38) (-0.6,0.72) (-0.3,1.55) (0,2.6) (0.3,1.55)
+    (0.6,0.72) (0.9,0.38) (1.2,0.22) (1.5,0.12) (1.8,0)
+    (2.0,0.06) (2.3,0.14) (2.6,0.08) (2.9,0) (3.2,0.06)
+    (3.6,0.16) (4.0,0)};
+  \fill[teal] (0,2.6) circle (1.2pt);
+  \node[font=\small,grey] at (0,-0.55) {中央极大};
+  \node[font=\small,grey] at (2.4,0.35) {次极大};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{单缝衍射的\bad{暗纹}条件是 $a\sin\theta=k\lambda$（$k=1,2,\dots$），不是 $k=0$；中央明纹宽度是其他明纹的\bad{两倍}。}
+
+\topic{3.3 圆孔衍射与分辨本领}{爱里斑 / 瑞利判据}
+
+圆孔直径 $D$，第一暗环角半径：
+
+\formula{\theta_1=1.22\frac{\lambda}{D}}
+
+爱里斑集中约 $84\%$ 的能量。两个点光源恰好可分辨时：
+
+\formula{\theta_{\min}=1.22\frac{\lambda}{D},\qquad R=\frac{1}{\theta_{\min}}=\frac{D}{1.22\lambda}}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \foreach \r/\op in {0.35/1,0.65/0.7,0.95/0.45,1.25/0.28,1.55/0.15}
+    \draw[teal,opacity=\op,thick] (0,0) circle (\r);
+  \fill[teal] (0,0) circle (0.12);
+  \node[font=\small,grey] at (0,-1.85) {爱里斑：中央亮斑 + 同心暗环};
+\end{tikzpicture}
+\end{center}
+
+\notebox{结论}{口径 $D$ 越大、波长越短，分辨本领越强。这就是望远镜要大口径、电子显微镜用短波长的原因。}
+
+\topic{3.4 光栅衍射}{多缝干涉 + 单缝衍射}
+
+光栅常数 $d=a+b$（缝宽 $a$，不透明部分 $b$），$N$ 条缝。主极大条件：
+
+\formula{d\sin\theta=k\lambda\quad(k=0,\pm1,\pm2,\dots)}
+
+\subtopic{缺级}
+
+当主极大位置恰好落在单缝衍射暗纹上时，该级缺失：
+
+\formula{\frac{d}{a}=\frac{k}{k'}\quad\Rightarrow\quad k=\frac{d}{a}k'}
+
+例如 $d/a=3$，则 $k=\pm3,\pm6,\dots$ 缺级。
+
+\subtopic{分辨本领}
+
+\formula{R=\frac{\lambda}{\Delta\lambda}=kN}
+
+$N$ 越大、级次 $k$ 越高，分辨能力越强。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[thick] (0,0)--(0,3.8);
+  \foreach \y in {0.5,1.1,1.7,2.3,2.9,3.5}
+    \fill[white] (0,\y) rectangle (0.16,{\y+0.22});
+  \draw[thick] (4.8,0)--(4.8,3.8);
+  \foreach \y in {0.4,0.9,1.4,1.9,2.4,2.9,3.4}
+    \fill[teal] (4.82,\y) rectangle (4.92,{\y+0.06});
+  \draw[->,thick,orange] (1.1,2.4)--(0.1,2.0);
+  \draw[->,thick,orange] (0.1,2.0)--(4.78,2.0);
+  \node[font=\small] at (2.4,2.1) {$d\sin\theta=k\lambda$};
+  \node[font=\small,grey] at (2.4,-0.4) {多缝 → 亮纹又细又亮};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{光栅的“亮纹”由\bad{多缝干涉}决定，亮度由\bad{单缝衍射}调制；不要把光栅方程和单缝暗纹条件混用。}
+
+\topic{3.5 X 射线衍射与布拉格公式}{晶体光栅}
+
+晶体原子面间距 $d$，掠射角 $\theta$：
+
+\formula{2d\sin\theta=k\lambda\quad(k=1,2,\dots)}
+
+\notebox{用途}{X 射线晶体结构分析、DNA 双螺旋、蛋白质结构测定。}
+
+\topic{3.6 衍射做题顺序}{先判类型，再套条件}
+
+\begin{enumerate}
+  \item 判断是单缝、圆孔、光栅还是 X 射线；
+  \item 写对应条件：暗纹/主极大/布拉格；
+  \item 小角度近似 $\sin\theta\approx\tan\theta\approx x/f$；
+  \item 求位置、宽度、级次、缺级、分辨本领；
+  \item 检查级次是否超过 $\lfloor d/\lambda\rfloor$。
+\end{enumerate}
+
+\warnbox{易错}{“中央明纹宽度”是\bad{两侧第一暗纹之间}的距离，不是半宽度；光栅最高级次取 $\lfloor d/\lambda\rfloor$，不是无限大。}

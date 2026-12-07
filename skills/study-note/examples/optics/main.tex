@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{7pt}
+\pagestyle{plain}
+
+\definecolor{bg}{HTML}{F8F5EE}
+\definecolor{ink}{HTML}{1E2A30}
+\definecolor{teal}{HTML}{2A9D8F}
+\definecolor{tealLight}{HTML}{E4F2EF}
+\definecolor{orange}{HTML}{E76F51}
+\definecolor{orangeLight}{HTML}{FBE9E3}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{grey}{HTML}{6B7280}
+\pagecolor{bg}
+\color{ink}
+
+\newcommand{\topic}[2]{%
+  \par\vspace{0.55em}%
+  \noindent\colorbox{teal}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries\large #1\hfill\small #2}}%
+  \par\vspace{0.75em}}
+
+\newcommand{\subtopic}[1]{%
+  \par\vspace{0.35em}%
+  \noindent{\color{teal}\bfseries\large #1}\par\vspace{0.15em}}
+
+\newcommand{\notebox}[2]{%
+  \noindent\colorbox{tealLight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\textbf{\color{teal}#1}\quad #2}}%
+  \par\vspace{0.4em}}
+
+\newcommand{\warnbox}[2]{%
+  \noindent\colorbox{orangeLight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\textbf{\color{orange}#1}\quad #2}}%
+  \par\vspace{0.4em}}
+
+\newcommand{\formula}[1]{%
+  \begin{center}%
+    \fcolorbox{teal!35}{white}{\ensuremath{\displaystyle #1}}%
+  \end{center}}
+
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+\newcommand{\bad}[1]{\textbf{\color{orange}#1}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2.6cm}
+{\color{teal}\rule{\linewidth}{3pt}}\par
+\vspace{1.0cm}
+{\sffamily\bfseries\fontsize{38}{44}\selectfont 大学物理}\par
+\vspace{0.25cm}
+{\sffamily\bfseries\color{teal}\fontsize{64}{70}\selectfont 光学}\par
+\vspace{0.7cm}
+{\sffamily\large\color{grey} 知识总结 \quad / \quad 图解速查}\par
+\vspace{0.35cm}
+{\sffamily\small 几何光学 \quad · \quad 干涉 \quad · \quad 衍射 \quad · \quad 偏振}\par
+\vspace{1.2cm}
+{\color{teal}\rule{0.45\linewidth}{1.2pt}}\par
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick,fill=white] (0,0)--(4.2,0)--(2.1,3.4)--cycle;
+  \draw[->,thick] (-1.6,1.5)--(1.2,1.5);
+  \foreach \dy/\c in {-0.7/orange,-0.25/gold,0.2/teal,0.65/orange}
+    \draw[->,thick,\c] (2.8,1.5)--(6.7,{1.5+\dy});
+  \node[text=grey,font=\small] at (2.1,-0.6) {色散：$n=n(\lambda)$};
+\end{tikzpicture}
+\end{center}
+\vfill
+
+{\sffamily\small\color{grey} 先看清“光是什么”，再分清“光怎么走、怎么叠、怎么偏”。}\par
+\vspace{0.8cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{sec1_geo}
+\input{sec2_interf}
+\input{sec3_diff}
+\input{sec4_pol}
+\input{sec5_cheat}
+
+\end{document}

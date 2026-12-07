@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{7pt}
+\pagestyle{plain}
+
+\definecolor{bg}{HTML}{F8F5EE}
+\definecolor{ink}{HTML}{1E2A30}
+\definecolor{teal}{HTML}{2A9D8F}
+\definecolor{tealLight}{HTML}{E4F2EF}
+\definecolor{orange}{HTML}{E76F51}
+\definecolor{orangeLight}{HTML}{FBE9E3}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{grey}{HTML}{6B7280}
+\pagecolor{bg}
+\color{ink}
+
+\newcommand{\topic}[2]{%
+  \par\vspace{0.55em}%
+  \noindent\colorbox{teal}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries\large #1\hfill\small #2}}%
+  \par\vspace{0.75em}}
+
+\newcommand{\subtopic}[1]{%
+  \par\vspace{0.35em}%
+  \noindent{\color{teal}\bfseries\large #1}\par\vspace{0.15em}}
+
+\newcommand{\notebox}[2]{%
+  \noindent\colorbox{tealLight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\textbf{\color{teal}#1}\quad #2}}%
+  \par\vspace{0.4em}}
+
+\newcommand{\warnbox}[2]{%
+  \noindent\colorbox{orangeLight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\textbf{\color{orange}#1}\quad #2}}%
+  \par\vspace{0.4em}}
+
+\newcommand{\formula}[1]{%
+  \begin{center}%
+    \fcolorbox{teal!35}{white}{\ensuremath{\displaystyle #1}}%
+  \end{center}}
+
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+\newcommand{\bad}[1]{\textbf{\color{orange}#1}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2.6cm}
+{\color{teal}\rule{\linewidth}{3pt}}\par
+\vspace{1.0cm}
+{\sffamily\bfseries\fontsize{36}{42}\selectfont @@TITLE@@}\par
+\vspace{0.7cm}
+{\sffamily\large\color{grey} @@SUBTITLE@@}\par
+\vspace{0.35cm}
+{\sffamily\small @@KEYWORDS@@}\par
+\vspace{1.2cm}
+{\color{teal}\rule{0.45\linewidth}{1.2pt}}\par
+\vfill
+@@COVER_FIGURE@@
+\vfill
+{\sffamily\small\color{grey} @@FOOTNOTE@@}\par
+\vspace{0.8cm}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+@@BODY@@
+
+\end{document}

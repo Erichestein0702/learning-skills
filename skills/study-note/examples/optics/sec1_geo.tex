@@ -1,0 +1,140 @@
+\section*{一、几何光学：把光当成一条线}
+\addcontentsline{toc}{section}{一、几何光学：把光当成一条线}
+
+\topic{1.1 光是什么，几何光学什么时候成立}{波 / 射线 / 边界}
+
+光的本性是电磁波。可见光波长约 $400\sim760\,\mathrm{nm}$，频率决定颜色，介质中波长会变、频率不变。
+
+\formula{n=\frac{c}{v},\qquad v=\frac{c}{n},\qquad \lambda_{\text{介质}}=\frac{\lambda_0}{n}}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \draw[thick,->] (0,0)--(9.2,0) node[right] {尺度};
+  \draw[thick,teal] (1.2,0.35)--(1.2,-0.35);
+  \draw[thick,teal] (4.4,0.35)--(4.4,-0.35);
+  \draw[thick,teal] (7.6,0.35)--(7.6,-0.35);
+  \node[above,teal,font=\small] at (1.2,0.38) {$\lambda \ll L$};
+  \node[above,teal,font=\small] at (4.4,0.38) {$\lambda \sim L$};
+  \node[above,teal,font=\small] at (7.6,0.38) {$\lambda \gg L$};
+  \node[below,font=\small,align=center] at (1.2,-0.45) {几何光学\\直线传播};
+  \node[below,font=\small,align=center] at (4.4,-0.45) {波动光学\\干涉·衍射};
+  \node[below,font=\small,align=center] at (7.6,-0.45) {长波近似\\绕射明显};
+\end{tikzpicture}
+\end{center}
+
+\notebox{一句话}{几何光学是波动光学在 $\lambda \ll$ 物体尺寸时的极限。遇到狭缝、薄膜、光栅，必须换回“波”的语言。}
+
+\subtopic{三条基本定律}
+
+\begin{enumerate}
+  \item \key{直线传播}：均匀、各向同性介质中，光沿直线传播。
+  \item \key{反射定律}：入射角等于反射角，入射光线、反射光线、法线共面；光路可逆。
+  \item \key{折射定律（斯涅尔）}：
+\end{enumerate}
+
+\formula{n_1\sin i=n_2\sin r}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \fill[tealLight] (0,0) rectangle (8,1.35);
+  \draw[thick] (0,1.35)--(8,1.35);
+  \draw[dashed] (4,0.2)--(4,2.7);
+  \draw[->,thick,orange] (2.2,2.55)--(4,1.35);
+  \draw[->,thick,orange] (4,1.35)--(5.8,2.55);
+  \draw[->,thick,teal] (4,1.35)--(5.35,0.25);
+  \node[above] at (3.0,2.0) {$i$};
+  \node[above] at (4.7,2.0) {$i$};
+  \node[below] at (4.55,0.8) {$r$};
+  \node[grey,font=\small] at (1.1,0.65) {$n_1$};
+  \node[grey,font=\small] at (1.1,1.75) {$n_2$};
+  \node[font=\small] at (6.9,0.65) {$n_1\sin i=n_2\sin r$};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{“入射角”是光线与\bad{法线}的夹角，不是与界面的夹角；从空气看水中的鱼，鱼的位置会比实际更浅。}
+
+\topic{1.2 全反射与棱镜色散}{临界角 / 最小偏向角}
+
+\subtopic{全反射}
+
+光从光密介质射向光疏介质（$n_1>n_2$），入射角大于临界角时，折射光消失，能量全部反射。
+
+\formula{\sin C=\frac{n_2}{n_1}\quad(n_1>n_2)}
+
+\notebox{应用}{光纤（内芯光密、外套光疏）、全反射棱镜、潜水员视野、钻石的“火彩”。}
+
+\subtopic{棱镜与色散}
+
+三棱镜的偏向角 $\delta$ 随入射角变化；当光线对称穿过棱镜时偏向角最小：
+
+\formula{\delta_{\min}=2i-\alpha,\qquad n=\frac{\sin\frac{\alpha+\delta_{\min}}{2}}{\sin\frac{\alpha}{2}}}
+
+其中 $\alpha$ 为顶角。不同波长折射率不同，$n_{\text{紫}}>n_{\text{红}}$，所以白光被分开，紫光偏折更大。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick,fill=white] (0,0)--(3.2,0)--(1.6,2.8)--cycle;
+  \draw[->,thick] (-1.2,1.2)--(0.9,1.2);
+  \foreach \dy/\c in {-0.55/orange,-0.2/gold,0.15/teal,0.5/orange}
+    \draw[->,thick,\c] (2.1,1.2)--(5.0,{1.2+\dy});
+  \node[font=\small,grey] at (1.6,-0.5) {白光};
+  \node[font=\small,grey] at (5.4,0.55) {紫};
+  \node[font=\small,grey] at (5.4,1.85) {红};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{棱镜色散是\bad{折射}造成的，不是干涉；彩虹是水滴的折射+反射+色散，不是棱镜。}
+
+\topic{1.3 球面折射、反射与薄透镜}{符号法则 / 成像公式}
+
+\subtopic{符号法则（新笛卡儿）}
+
+以顶点为原点，光线从左向右传播：沿轴距离向右为正、向左为负；轴上方为正、下方为负。实物在左，物距 $s<0$；实像在右，像距 $s'>0$。
+
+\subtopic{单球面折射}
+
+\formula{\frac{n_2}{s'}-\frac{n_1}{s}=\frac{n_2-n_1}{R}}
+
+其中 $R$ 为球面曲率半径，凸面向左时 $R>0$。
+
+\subtopic{薄透镜}
+
+空气中薄透镜：
+
+\formula{\frac{1}{s'}-\frac{1}{s}=\frac{1}{f},\qquad m=\frac{s'}{s}}
+
+若用“实物实像取正”的常用约定，写成：
+
+\formula{\frac{1}{u}+\frac{1}{v}=\frac{1}{f},\qquad m=\frac{v}{u}}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick,->] (0,1.5)--(9,1.5) node[right] {主轴};
+  \draw[thick,teal] (4.5,0.3) ellipse (0.28 and 1.2);
+  \draw[->,thick,orange] (2.2,1.5)--(2.2,2.5);
+  \draw[->,thick,orange] (6.8,1.5)--(6.8,0.7);
+  \draw[thick,grey] (2.2,2.5)--(4.5,1.5)--(6.8,0.7);
+  \draw[dashed] (2.2,2.5)--(2.2,1.5);
+  \draw[dashed] (6.8,0.7)--(6.8,1.5);
+  \node[below] at (2.2,1.45) {$u$};
+  \node[below] at (6.8,1.45) {$v$};
+  \node[above,teal] at (4.5,1.65) {$f$};
+  \node[font=\small] at (4.5,0.0) {凸透镜：$f>0$；凹透镜：$f<0$};
+\end{tikzpicture}
+\end{center}
+
+\notebox{放大率}{$|m|>1$ 放大，$|m|<1$ 缩小；$m>0$ 正立（虚像），$m<0$ 倒立（实像）。}
+
+\warnbox{易错}{代入公式前先定符号；不要混用“全正”和“笛卡儿”两套约定。考试写清约定，阅卷才认。}
+
+\topic{1.4 几何光学做题顺序}{先画光路，再列公式}
+
+\begin{enumerate}
+  \item 画界面、法线、光路；标出 $i,r$ 和已知长度。
+  \item 判断是否全反射：先算临界角 $C$，比较入射角。
+  \item 球面/透镜：定符号，写成像公式，求 $s'$ 与 $m$。
+  \item 多界面：逐次成像，前一次的像作为后一次的物。
+  \item 检查：实像/虚像、正立/倒立、放大/缩小是否与光路一致。
+\end{enumerate}
+
+\notebox{速记}{几何光学只解决“光往哪走”；一旦遇到“亮暗条纹”，立刻切换到干涉/衍射。}

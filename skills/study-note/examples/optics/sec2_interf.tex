@@ -1,0 +1,149 @@
+\clearpage
+\section*{二、光的干涉：两列波叠出明暗}
+\addcontentsline{toc}{section}{二、光的干涉：两列波叠出明暗}
+
+\topic{2.1 相干条件与光程}{同频 / 同振动方向 / 恒定相位差}
+
+两列光要产生稳定干涉，必须满足：
+
+\begin{enumerate}
+  \item 频率相同；
+  \item 振动方向相同（或有平行分量）；
+  \item 相遇点相位差恒定。
+\end{enumerate}
+
+普通光源发光是原子自发辐射，各原子独立、随机，所以两个灯泡不能干涉。必须把\key{同一束光}分成两束（分波阵面或分振幅）。
+
+\subtopic{光程与相位差}
+
+光在介质中走几何路程 $r$，折算成真空中的光程：
+
+\formula{\Delta=n r,\qquad \Delta\varphi=\frac{2\pi}{\lambda_0}\Delta}
+
+其中 $\lambda_0$ 是真空波长。干涉加强/减弱条件：
+
+\formula{\Delta=k\lambda_0\ \text{（明）},\qquad \Delta=(2k+1)\frac{\lambda_0}{2}\ \text{（暗）}}
+
+\notebox{关键}{比较两束光时，先算\key{光程差}，不要直接减几何路程；介质中波长变短，但频率不变。}
+
+\topic{2.2 杨氏双缝干涉}{等间距直条纹}
+
+双缝间距 $d$，缝到屏距离 $L$，屏上坐标 $x$，小角度下 $\sin\theta\approx x/L$：
+
+\formula{d\sin\theta=k\lambda\ \text{（明）},\qquad d\sin\theta=(2k+1)\frac{\lambda}{2}\ \text{（暗）}}
+
+\formula{\Delta x=\frac{L\lambda}{d}}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick] (0,0.2)--(0,3.8);
+  \fill (0,2.0) rectangle (0.12,2.7);
+  \fill (0,1.3) rectangle (0.12,2.0);
+  \draw[thick] (4.6,0)--(4.6,4);
+  \draw[->,thick,orange] (1.4,3.4)--(0.1,2.35);
+  \draw[->,thick,orange] (0.1,2.35)--(4.55,2.9);
+  \draw[->,thick,teal] (0.1,1.65)--(4.55,1.1);
+  \draw[dashed] (0,2.35)--(4.6,2.35);
+  \node[above,font=\small] at (2.3,2.4) {$L$};
+  \node[above,font=\small] at (0.06,3.85) {$S$};
+  \node[right,font=\small] at (0.14,2.35) {$S_1$};
+  \node[right,font=\small] at (0.14,1.65) {$S_2$};
+  \node[font=\small] at (5.0,2.5) {$x$};
+  \foreach \y in {0.6,1.2,1.8,2.4,3.0,3.6}
+    \fill[teal] (4.62,\y) rectangle (4.72,{\y+0.18});
+\end{tikzpicture}
+\end{center}
+
+\notebox{条纹变化}{$L$ 变大 → 条纹变疏；$d$ 变大 → 条纹变密；换波长更长的光（红）→ 条纹变疏；整套装置浸入介质 $n$ → $\lambda\to\lambda/n$，条纹变密。}
+
+\warnbox{易错}{双缝干涉是\bad{等间距、等亮度}；单缝衍射是中央最宽最亮、两侧不等间距。两者别混。}
+
+\topic{2.3 薄膜干涉}{分振幅 / 半波损失}
+
+光在薄膜上、下表面反射，两束反射光叠加。设膜厚 $d$、折射率 $n$、膜内折射角 $r$：
+
+\formula{\Delta=2nd\cos r+\frac{\lambda}{2}\quad\text{（有半波损失时）}}
+
+垂直入射时 $\cos r=1$：
+
+\formula{\Delta=2nd+\frac{\lambda}{2}}
+
+\subtopic{半波损失判断}
+
+光从光疏介质射向光密介质（$n_1<n_2$）反射时，反射光相位突变 $\pi$，等价于多走 $\lambda/2$；从光密到光疏反射时没有。
+
+\notebox{快速判断}{若上下表面两次反射的“疏→密”情况\key{相同}，半波损失相互抵消，$\Delta=2nd$；若\key{不同}，取 $\Delta=2nd+\lambda/2$。}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[tealLight] (0,0.8) rectangle (7,2.2);
+  \draw[thick] (0,2.2)--(7,2.2);
+  \draw[thick] (0,0.8)--(7,0.8);
+  \draw[->,thick,orange] (2.0,3.3)--(4.2,2.2);
+  \draw[->,thick,orange] (4.2,2.2)--(6.2,3.4);
+  \draw[->,thick,teal] (4.2,2.2)--(5.5,1.4);
+  \draw[->,thick,teal] (5.5,1.4)--(6.0,2.25);
+  \node[font=\small] at (5.7,1.9) {$d$};
+  \node[font=\small,grey] at (3.5,1.5) {$n$};
+  \node[font=\small] at (1.0,2.5) {入射};
+  \node[font=\small] at (6.6,3.3) {反射 1};
+  \node[font=\small] at (6.4,1.9) {反射 2};
+\end{tikzpicture}
+\end{center}
+
+\subtopic{增透膜 / 增反膜}
+
+相机镜头增透：使反射光相消，膜厚满足 $2nd=(k+\tfrac12)\lambda$，最小厚度 $d=\lambda/(4n)$。增反膜则让反射光相长。
+
+\topic{2.4 劈尖与牛顿环}{等厚干涉}
+
+\subtopic{劈尖}
+
+两玻璃片夹一小角 $\theta$，空气膜厚度 $d$ 随位置线性变化。相邻明（暗）纹对应的膜厚差：
+
+\formula{\Delta d=\frac{\lambda}{2n},\qquad l=\frac{\lambda}{2n\theta}\quad(\theta\ \text{很小})}
+
+条纹平行于棱边、等间距；夹角越小，条纹越疏。
+
+\subtopic{牛顿环}
+
+平凸透镜放在平板玻璃上，空气膜厚度 $d\approx r^2/(2R)$。反射光有半波损失：
+
+\formula{r_k=\sqrt{kR\lambda}\ \text{（暗环）},\qquad r_k=\sqrt{\frac{(2k-1)R\lambda}{2}}\ \text{（明环）}}
+
+中心 $k=0$ 为暗点。条纹内疏外密。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[thick] (0,0)--(8,0);
+  \draw[thick] (0,0)--(1.0,0)--(7.2,2.0);
+  \fill[tealLight] (0,0)--(1.0,0)--(7.2,2.0)--(0,2.0)--cycle;
+  \draw[thick] (1.0,0) arc (180:360:2.9 and 2.2);
+  \foreach \r in {0.5,1.0,1.5,2.0,2.5}
+    \draw[teal] (4.0,0) ++(0,\r*0.35) ellipse ({\r*1.3} and {\r*0.25});
+  \node[font=\small] at (2.0,2.2) {$R$};
+  \node[font=\small] at (4.0,-0.4) {牛顿环：内疏外密};
+\end{tikzpicture}
+\end{center}
+
+\warnbox{易错}{牛顿环中心是暗点（有半波损失）；如果中心是亮点，说明半波损失条件变了。劈尖条纹间距与 $\theta$ 成反比，不是与 $d$ 成正比。}
+
+\topic{2.5 迈克尔逊干涉仪与相干长度}{数条纹 / 看相干}
+
+\subtopic{迈克尔逊干涉仪}
+
+动镜移动 $\Delta d$，光程差改变 $2\Delta d$；每移动 $\lambda/2$，条纹移过一条：
+
+\formula{\Delta d=N\frac{\lambda}{2}}
+
+\subtopic{相干长度}
+
+实际光源不是严格单色，谱宽 $\Delta\lambda$ 决定相干长度：
+
+\formula{l_c\approx\frac{\lambda^2}{\Delta\lambda}}
+
+光程差超过 $l_c$ 就看不到稳定干涉。普通玻璃片上下表面的反射光通常观察不到干涉，就是因为厚度大于相干长度。
+
+\notebox{干涉做题四步}{(1) 找两束相干光；(2) 算光程差（含半波损失）；(3) 代入明/暗条件；(4) 判断条纹移动/间距变化。}
+
+\warnbox{易错}{“条纹移动”问题先看光程差改变了多少，不要只看几何距离；插入介质、移动镜子、改变厚度，都是改光程差。}

@@ -1,104 +1,91 @@
-# mistake-notebook
+# Erich's Claude Code Skills
 
-A Claude Code skill that turns a folder of exam-question screenshots into
-classified, transcribed, printable PDF mistake notebooks.
+A small monorepo of Claude Code skills for study workflows: turn screenshots into mistake notebooks, and turn chapters into visual study-note PDFs.
 
-[中文说明](README.zh-CN.md)
+[中文说明](#中文说明) · [Skills](#skills) · [Install](#install) · [Structure](#structure)
 
-## What it does
+## Skills
 
-1. **Classify** every screenshot into a subject (calculus, linear algebra,
-   physics, …) or an irrelevant folder.
-2. **Transcribe** only the printed question stems into LaTeX, with options and
-   figures (TikZ for simple diagrams, cropped originals for complex ones).
-3. **Build** a SQLite/CSV question bank and one PDF per subject: 2 questions per
-   page, blank answer space, no headers or metadata.
+| Skill | What it does | Trigger examples | Deps |
+|---|---|---|---|
+| [`mistake-notebook`](skills/mistake-notebook/) | 题目截图 → 分类 → 题干转录 → 错题本 PDF / SQLite | “把错题本整理成三份 PDF” | Python, Pillow, XeLaTeX + ctex |
+| [`study-note`](skills/study-note/) | 一章知识点 → 米色纸底、青绿标题条、TikZ 图解、公式块、易错框的 PDF | “把这章整理成图解笔记” | Python, XeLaTeX + ctex + TikZ |
 
-It does not solve the questions.
+`study-note` ships a complete 16-page optics example: [`skills/study-note/examples/optics/optics.pdf`](skills/study-note/examples/optics/optics.pdf).
+
+## Install
+
+### Option A — plugin marketplace (recommended)
+
+```text
+/plugin marketplace add Erichestein0702/claude-skills
+/plugin install mistake-notebook@erich-skills
+/plugin install study-note@erich-skills
+```
+
+### Option B — copy / symlink
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/Erichestein0702/claude-skills.git
+cd claude-skills
+./install.sh              # copy
+./install.sh --link       # symlink
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/Erichestein0702/claude-skills.git
+cd claude-skills
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+The scripts install each `skills/<name>` into `~/.claude/skills/<name>`.
+
+Manual single skill:
+
+```bash
+cp -r skills/study-note ~/.claude/skills/study-note
+```
+
+## Structure
+
+```text
+claude-skills/
+├─ .claude-plugin/marketplace.json
+├─ skills/
+│  ├─ mistake-notebook/   SKILL.md · scripts/ · references/ · demo/
+│  └─ study-note/         SKILL.md · assets/ · scripts/ · references/ · examples/optics/
+├─ install.sh
+├─ install.ps1
+├─ README.md
+├─ CHANGELOG.md
+└─ LICENSE
+```
+
+Each skill is self-contained: `SKILL.md` is the main document, plus its own `references/`, `scripts/`, and assets. New skills go under `skills/<name>/`.
 
 ## Requirements
 
 - Python 3.10+
-- Pillow (`pip install pillow`)
-- XeLaTeX with CTeX and TikZ (`ctex` package)
-- Claude Code (the skill drives vision subagents)
+- [Pillow](https://pypi.org/project/Pillow/) for `mistake-notebook`
+- XeLaTeX with CTeX and TikZ for both skills
+- PyMuPDF optional, only for preview rendering
 
-PyMuPDF is optional, only for rendering preview pages.
+## 中文说明
 
-## Install as a Claude Code skill
+这个仓库把常用的学习类 Claude Code skill 收在一起：
 
-```bash
-git clone https://github.com/Erichestein0702/mistake-notebook.git
-mkdir -p ~/.claude/skills
-cp -r mistake-notebook ~/.claude/skills/mistake-notebook
-```
+- **mistake-notebook**：把题目截图分类、转录成题干，生成按科目分的错题本 PDF，并写入 SQLite/CSV。
+- **study-note**：把一章知识点排成彩色小讲义——米白纸底、青绿标题条、公式块、TikZ 图、易错框。`examples/optics/` 是一份 16 页的大学物理光学总结。
 
-On Windows:
+安装后直接对 Claude 说“用 study-note 把这章整理成 12 页笔记”或“用 mistake-notebook 整理这个文件夹”。
 
-```powershell
-git clone https://github.com/Erichestein0702/mistake-notebook.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse mistake-notebook "$HOME\.claude\skills\mistake-notebook"
-```
+## A note on the old name
 
-Then ask Claude: “把错题本文件夹整理成三份 PDF” or “classify these screenshots and
-build a mistake notebook”.
-
-## Quick start (new project)
-
-```bash
-python scripts/init_project.py ./my-notebook --subjects 高数,线性代数,大学物理
-# put screenshots in my-notebook/原始文件/
-```
-
-Ask Claude to classify and transcribe; then:
-
-```bash
-python scripts/validate_results.py --config my-notebook/config.json
-python scripts/build_final.py --config my-notebook/config.json
-```
-
-Outputs:
-
-- `my-notebook/PDF/高数错题.pdf`, `线性代数错题.pdf`, `大学物理错题.pdf`
-- `my-notebook/数据库/mistakes.sqlite`
-- `my-notebook/数据库/questions.csv`
-
-## Demo
-
-The repository ships with two self-made math screenshots and one unrelated English
-screenshot, plus their transcription JSON.
-
-```bash
-python scripts/make_demo.py
-python scripts/validate_results.py --config demo/config.json
-python scripts/build_final.py --config demo/config.json
-```
-
-Expected output: `demo/PDF/高数错题.pdf`, one page with two questions. A copy is in
-`demo/expected/`.
-
-## Repository layout
-
-```
-SKILL.md                  Claude Code skill definition
-scripts/                  classify -> transcribe -> validate -> build
-templates/notebook.tex    CTeX + TikZ PDF template
-references/               rules, schema, prompts, troubleshooting
-demo/                     synthetic input, result JSON, expected PDF
-config.example.json       project configuration
-corrections.example.json  optional manual fixes
-```
-
-## Privacy and copyright
-
-The pipeline is designed for **your own** screenshots of questions you are allowed
-to use. Do not publish textbook scans, paid question banks, or exam papers you do
-not own. The repository contains no third-party question content; the demo images
-are generated by `scripts/make_demo.py`.
-
-Never commit `原始文件/`, `PDF/`, `figures/`, or the SQLite database. `.gitignore`
-already excludes them.
+This repository was previously named `mistake-notebook`. GitHub redirects the old URL and git remotes, but new links should use `claude-skills`.
 
 ## License
 

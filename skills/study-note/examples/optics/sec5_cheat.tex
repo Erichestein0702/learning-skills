@@ -1,0 +1,65 @@
+\clearpage
+\section*{五、公式速查与易错清单}
+\addcontentsline{toc}{section}{五、公式速查与易错清单}
+
+\topic{5.1 一张表带走光学公式}{按“几何—干涉—衍射—偏振”排}
+
+{\small
+\begin{tabular}{@{}p{4.1cm}p{7.4cm}p{4.3cm}@{}}
+\toprule
+\textbf{模块} & \textbf{核心公式} & \textbf{适用条件} \\
+\midrule
+折射 & $n_1\sin i=n_2\sin r$，$n=c/v$ & 各向同性介质 \\
+全反射 & $\sin C=n_2/n_1$ & $n_1>n_2$ \\
+棱镜 & $n=\dfrac{\sin\frac{\alpha+\delta_{\min}}{2}}{\sin\frac{\alpha}{2}}$ & 对称穿过 \\
+薄透镜 & $\dfrac1u+\dfrac1v=\dfrac1f$，$m=v/u$ & 实物实像取正 \\
+双缝 & $d\sin\theta=k\lambda$，$\Delta x=L\lambda/d$ & 小角度、远屏 \\
+薄膜 & $\Delta=2nd\cos r+\lambda/2$ & 有半波损失时 \\
+劈尖 & $l=\lambda/(2n\theta)$ & 小角、空气膜 \\
+牛顿环 & $r_k=\sqrt{kR\lambda}$（暗） & 空气膜、半波损失 \\
+迈克尔逊 & $\Delta d=N\lambda/2$ & 数条纹 \\
+单缝 & $a\sin\theta=k\lambda$（暗） & 夫琅禾费 \\
+圆孔 & $\theta_1=1.22\lambda/D$ & 爱里斑 \\
+光栅 & $d\sin\theta=k\lambda$，$R=kN$ & 主极大 \\
+缺级 & $k=(d/a)k'$ & $d/a$ 为整数 \\
+布拉格 & $2d\sin\theta=k\lambda$ & 晶体衍射 \\
+马吕斯 & $I=I_0\cos^2\alpha$ & 线偏振过检偏器 \\
+布儒斯特 & $\tan i_B=n_2/n_1$ & 反射光完全偏振 \\
+波片 & $\delta=2\pi(n_o-n_e)d/\lambda$ & 单轴晶体 \\
+\bottomrule
+\end{tabular}
+}
+
+\topic{5.2 最容易错的 12 个点}{考前只看这一页}
+
+\begin{enumerate}
+  \item 入射角、折射角都是与\bad{法线}的夹角。
+  \item 全反射条件：光密 → 光疏，且入射角 $\ge C$。
+  \item 棱镜色散是折射，不是干涉；紫光偏折更大。
+  \item 薄透镜公式先定符号；不要混用两套约定。
+  \item 双缝干涉条纹\key{等间距}；单缝衍射中央\key{最宽最亮}。
+  \item 薄膜干涉先判断半波损失：上下表面“疏→密”情况不同才加 $\lambda/2$。
+  \item 牛顿环中心是\bad{暗点}（空气膜、半波损失）。
+  \item 单缝暗纹 $a\sin\theta=k\lambda$，$k=1,2,\dots$，不含 $k=0$。
+  \item 圆孔分辨：$\theta_{\min}=1.22\lambda/D$，口径越大越能分辨。
+  \item 光栅最高级次 $k_{\max}=\lfloor d/\lambda\rfloor$；缺级看 $d/a$。
+  \item 自然光过一片偏振片光强减半；线偏振过检偏器用马吕斯。
+  \item 波片改变相位差，不改变振幅；偏振片才改变光强。
+\end{enumerate}
+
+\topic{5.3 光学题通用四步}{画图 → 定条件 → 代公式 → 查物理}
+
+\begin{enumerate}
+  \item \key{画图}：把光路、缝、膜、光轴、偏振方向画出来，标已知量。
+  \item \key{定条件}：几何/干涉/衍射/偏振？近场/远场？有无半波损失？
+  \item \key{代公式}：先写符号式，再代数字；统一单位（nm → m）。
+  \item \key{查物理}：结果是否合理？级次是否超过上限？条纹该疏还是该密？
+\end{enumerate}
+
+\notebox{复习建议}{先按“几何 → 干涉 → 衍射 → 偏振”各做 1 张 A4 手写框架；再每章挑 5 道典型题，重点练\key{条件判断}而不是套公式。考前只回看错题和本页清单。}
+
+\vfill
+\begin{center}
+{\color{teal}\bfseries\large 光是有脾气的：\\
+几何光学看它直着走，波动光学看它绕着走，偏振看它横着走。}
+\end{center}
